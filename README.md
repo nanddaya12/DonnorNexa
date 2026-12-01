@@ -117,70 +117,67 @@ The platform establishes distinct roles with fine-grained access boundaries:
 
 ```mermaid
 flowchart LR
-    Guest(("Guest / Visitor"))
-    Donor(("Eligible Donor"))
-    Hospital(("Hospital Coordinator"))
-    Admin(("System Administrator"))
+    Guest(["👤 Guest / Visitor"])
+    Donor(["👤 Eligible Donor"])
+    Hospital(["👤 Hospital Coordinator"])
+    Admin(["👤 System Administrator"])
 
-    subgraph PublicUseCases ["Public / Guest Domain"]
-        UC1["Browse Active Emergency Board"]
-        UC2["View Portal Vital Stats via AJAX"]
-        UC3["Register as Donor"]
-        UC4["Register Hospital Account (Upload Licence)"]
-        UC5["Authenticate / Sign In"]
+    subgraph SystemBoundary ["DonorNexa Blood Coordination System"]
+        direction TB
+        UC1(["Browse Emergency Board"])
+        UC2(["View Portal Vital Stats"])
+        UC3(["Register as Donor"])
+        UC4(["Register Hospital & Upload Licence"])
+        UC5(["Authenticate / Sign In"])
+
+        UC6(["Toggle Live Availability"])
+        UC7(["Respond to Match Alerts"])
+        UC8(["View Donation History & Cooldown"])
+        UC9(["Manage Donor Profile"])
+
+        UC10(["Broadcast Blood Request"])
+        UC11(["Inspect Matched Donors"])
+        UC12(["Reveal Accepted Donor Contact"])
+        UC13(["Mark Unit Donated"])
+        UC14(["Manage Blood Inventory"])
+
+        UC15(["Verify Hospital Licences"])
+        UC16(["Manage Users & Block Status"])
+        UC17(["Configure System Settings"])
+        UC18(["Inspect Audit Trail & Export CSV"])
+        UC19(["Manage Cities & Provinces"])
+
+        UC7 -.->|"&lt;&lt;include&gt;&gt;"| UC5
+        UC10 -.->|"&lt;&lt;include&gt;&gt;"| UC5
+        UC13 -.->|"&lt;&lt;include&gt;&gt;"| UC12
+        UC13 -.->|"&lt;&lt;extend&gt;&gt;"| UC14
     end
 
-    subgraph DonorUseCases ["Donor Domain"]
-        UC6["Toggle Live Availability"]
-        UC7["Receive Emergency Match Alerts"]
-        UC8["Accept / Decline Emergency Request"]
-        UC9["View Personal Donation History & Cooldown"]
-        UC10["Manage Donor Health Profile"]
-    end
+    Guest --- UC1
+    Guest --- UC2
+    Guest --- UC3
+    Guest --- UC4
+    Guest --- UC5
 
-    subgraph HospitalUseCases ["Hospital Domain"]
-        UC11["Broadcast Emergency Blood Request"]
-        UC12["Inspect Real-Time Matched Donors"]
-        UC13["Reveal Contact of Accepted Donors"]
-        UC14["Mark Unit Donated & Fulfill Request"]
-        UC15["Manage Hospital Blood Bank Inventory"]
-        UC16["Notify Next Batch of Ranked Donors"]
-    end
+    Donor --- UC5
+    Donor --- UC6
+    Donor --- UC7
+    Donor --- UC8
+    Donor --- UC9
 
-    subgraph AdminUseCases ["Administrator Domain"]
-        UC17["Audit & Verify Hospital Licences (PDF Stream)"]
-        UC18["Manage Users & Toggle Block / Active Status"]
-        UC19["Configure System Parameters (Cooldown, Pool Size)"]
-        UC20["Inspect Immutable Audit Trail"]
-        UC21["Manage Geographic Cities & Provinces"]
-        UC22["Export Operations Reports (CSV)"]
-    end
+    Hospital --- UC5
+    Hospital --- UC10
+    Hospital --- UC11
+    Hospital --- UC12
+    Hospital --- UC13
+    Hospital --- UC14
 
-    Guest --> UC1
-    Guest --> UC2
-    Guest --> UC3
-    Guest --> UC4
-    Guest --> UC5
-
-    Donor --> UC6
-    Donor --> UC7
-    Donor --> UC8
-    Donor --> UC9
-    Donor --> UC10
-
-    Hospital --> UC11
-    Hospital --> UC12
-    Hospital --> UC13
-    Hospital --> UC14
-    Hospital --> UC15
-    Hospital --> UC16
-
-    Admin --> UC17
-    Admin --> UC18
-    Admin --> UC19
-    Admin --> UC20
-    Admin --> UC21
-    Admin --> UC22
+    Admin --- UC5
+    Admin --- UC15
+    Admin --- UC16
+    Admin --- UC17
+    Admin --- UC18
+    Admin --- UC19
 ```
 
 ---
@@ -340,19 +337,7 @@ classDiagram
         +dispatch(route, httpMethod) void
     }
 
-    class Api {
-        +json(data, status) void
-        +requireRole(roles) void
-        +requirePost() void
-    }
-
-    class Paginator {
-        +paginate(select, from, params, sortMap, sort, dir, page, perPage) array
-    }
-
     class BaseController {
-        <<abstract>>
-        +__construct()
         #user() User
         #render(view, data, title) void
         #go(route, params) void
@@ -368,8 +353,6 @@ classDiagram
     }
 
     class HospitalController {
-        -hospital() Hospital
-        -ownRequest(id) BloodRequest
         +dashboard() void
         +create() void
         +show() void
@@ -379,7 +362,6 @@ classDiagram
     }
 
     class DonorController {
-        -donor() Donor
         +dashboard() void
         +respond() void
         +profile() void
@@ -397,7 +379,6 @@ classDiagram
     }
 
     class BaseRepository {
-        <<abstract>>
         #db() PDO
         +find(id) object
         +all() array
@@ -425,7 +406,6 @@ classDiagram
     }
 
     class ScoringStrategy {
-        <<interface>>
         +score(donor, request, hospitalCity) float
     }
 
@@ -462,7 +442,7 @@ classDiagram
     BaseRepository <|-- HospitalRepository
 
     ScoringStrategy <|.. DefaultScoringStrategy
-    MatchingService o-- ScoringStrategy
+    MatchingService --> ScoringStrategy
     HospitalController --> RequestService
     DonorController --> RequestService
     RequestService --> MatchingService
@@ -564,11 +544,11 @@ The complete end-to-end activity flow—from hospital request creation and algor
 
 ```mermaid
 flowchart TD
-    Start(["Hospital Coordinator Initiates Blood Request"]) --> CheckAuth{"Is Hospital Verified & Trust Score >= 20?"}
-    CheckAuth -- "No" --> DenyAuth["Reject Request & Flash Authorization Error"]
-    CheckAuth -- "Yes" --> CheckCrit{"Is Urgency Level 'Critical'?"}
+    Start(["Hospital Coordinator Initiates Blood Request"]) --> CheckAuth{"Is Hospital Verified and Trust Score at least 20?"}
+    CheckAuth -- "No" --> DenyAuth["Reject Request and Flash Authorization Error"]
+    CheckAuth -- "Yes" --> CheckCrit{"Is Urgency Level Critical?"}
 
-    CheckCrit -- "Yes" --> CritCount{"Active Critical Requests < 3?"}
+    CheckCrit -- "Yes" --> CritCount{"Active Critical Requests under 3?"}
     CritCount -- "No" --> DenyCrit["Reject: Maximum 3 Concurrent Critical Limit Reached"]
     CritCount -- "Yes" --> InsertReq["Insert blood_requests record with status='open'"]
     CheckCrit -- "No" --> InsertReq
@@ -582,7 +562,7 @@ flowchart TD
     PoolProv --> CompatFilter
     PoolNat --> CompatFilter
 
-    CompatFilter --> EligFilter["Filter Eligibility: Age 18-65, Weight >= 50kg, Rest Days >= 90"]
+    CompatFilter --> EligFilter["Filter Eligibility: Age 18-65, Weight min 50kg, Rest Days min 90"]
     EligFilter --> ScoreEngine["Compute Deterministic Donor Score (Max 100 Points):<br>ABO Match (+40) + Geo (+25) + Rest (+20) + Response (+15)"]
     ScoreEngine --> RankBatch["Sort Candidates Descending by Match Score"]
     RankBatch --> DispatchAlerts["Create request_matches & Insert Donor Dashboard Notifications"]
@@ -595,7 +575,7 @@ flowchart TD
     DonorDecision -- "Decline" --> LogDecline["Update match status='declined' with reason & Log Audit Trail"]
     DonorDecision -- "Accept" --> BeginTx["Begin PDO Transaction with Row-Level Lock:<br>SELECT * FROM blood_requests WHERE id = ? FOR UPDATE"]
 
-    BeginTx --> CheckUnits{"Are Units Still Needed?<br>(units_fulfilled < units_needed)"}
+    BeginTx --> CheckUnits{"Are Units Still Needed? (units_fulfilled under units_needed)"}
     CheckUnits -- "No (Race Condition Mitigated)" --> RollbackTx["Rollback Transaction & Inform Donor: 'Units Already Covered'"]
     CheckUnits -- "Yes" --> AllocateUnit["Increment units_fulfilled = units_fulfilled + 1<br>Set match status='accepted'"]
     AllocateUnit --> CheckFulfilled{"units_fulfilled == units_needed?"}
