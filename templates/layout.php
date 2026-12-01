@@ -20,33 +20,32 @@ $pageTitle = ($title ?? '') !== '' ? $title . ' · DonorNexa' : 'DonorNexa · Co
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
-    <link rel="stylesheet" href="<?= e(asset('css/common.css')) ?>">
-    <?php
-        $cssMap = [
-            'public/'   => 'css/public.css',
-            'auth/'     => 'css/auth.css',
-            'donor/'    => 'css/donor.css',
-            'hospital/' => 'css/hospital.css',
-            'admin/'    => 'css/admin.css',
-        ];
-        $matchedCss = null;
-        if (!empty($currentView)) {
-            foreach ($cssMap as $prefix => $sheet) {
-                if (str_starts_with($currentView, $prefix)) {
-                    $matchedCss = $sheet;
-                    break;
-                }
-            }
-        }
-    ?>
-    <?php if ($matchedCss): ?>
-    <link rel="stylesheet" href="<?= e(asset($matchedCss)) ?>">
-    <?php endif; ?>
-    <?php if (!empty($stylesheets)): ?>
-        <?php foreach ($stylesheets as $sheet): ?>
-        <link rel="stylesheet" href="<?= e(asset($sheet)) ?>">
-        <?php endforeach; ?>
-    <?php endif; ?>
+    <!-- CSS is split per page/area. Order matters (later files override earlier ones). See public/assets/css/README.md -->
+    <link rel="stylesheet" href="<?= e(asset('css/00-variables.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/01-base.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/02-navbar.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/03-buttons.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/04-alerts.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/05-home-hero.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/06-emergencies.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/07-home-how-compat.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/08-layout-helpers.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/09-auth-forms.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/10-donor.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/11-hospital.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/12-request-detail.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/13-shared-components.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/14-page-headers.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/15-donor-dashboard-extra.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/16-inventory.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/17-hospital-directory.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/18-avatar-badges.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/19-admin.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/20-footer.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/21-modal.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/22-responsive.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/23-print-motion.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/24-polish.css')) ?>">
 </head>
 <body data-csrf="<?= e(\DonorNexa\Core\Csrf::token()) ?>" data-api="<?= e(api_url('')) ?>">
 <a class="skip-link" href="#main">Skip to main content</a>

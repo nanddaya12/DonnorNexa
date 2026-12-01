@@ -14,19 +14,19 @@ class AuthController extends BaseController
 {
     private function guestOnly(): void
     {
-        if ($user = Auth::user()) {
+        if ($user = Auth::user()) {//those who are authenticated should not access login or register pages, redirect them to their home route
             $this->go($user->homeRoute());
         }
     }
 
     public function showLogin(): void
-    {
+    {//display the login form, only for guests, and pass any validation errors to the view
         $this->guestOnly();
         $this->render('auth/login', ['errors' => $this->pullErrors()], 'Log in');
     }
 
     public function login(): void
-    {
+    {//email and password are req:
         $v = Validator::make($_POST, ['email' => 'required|email', 'password' => 'required']);
         try {
             $data = $v->validated();
@@ -44,6 +44,7 @@ class AuthController extends BaseController
         $this->go($user->homeRoute());
     }
 
+    //display the donor registration form, only for guests, and pass any validation errors and list of cities to the view
     public function showRegisterDonor(): void
     {
         $this->guestOnly();
@@ -53,6 +54,7 @@ class AuthController extends BaseController
         ], 'Become a donor');
     }
 
+    //display the hospital registration form, only for guests, and pass any validation errors and list of cities to the view
     public function registerDonor(): void
     {
         try {
@@ -64,7 +66,7 @@ class AuthController extends BaseController
         $this->flash('success', 'Registration complete. Please log in.');
         $this->go('login');
     }
-
+//display the hospital registration form, only for guests, and pass any validation errors and list of cities to the view
     public function showRegisterHospital(): void
     {
         $this->guestOnly();

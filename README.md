@@ -760,7 +760,7 @@ DonorNexa/
 │   ├── index.php            Front controller dispatches all routed web requests
 │   ├── .htaccess            URL rewriting and security headers
 │   ├── assets/              Static presentation assets
-│   │   ├── css/             Modular stylesheets (common.css, public.css, auth.css, donor.css, hospital.css, admin.css)
+│   │   ├── css/*.css        Per-page stylesheets (see css/README.md, no third-party CSS frameworks)
 │   │   └── js/              Client-side scripts (app.js, admin.js, vendor/chart.umd.js)
 │   └── uploads/photos/      Public donor profile images
 ├── templates/               FRONTEND PRESENTATION VIEWS & PARTIALS

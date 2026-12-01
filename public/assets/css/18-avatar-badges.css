@@ -1,0 +1,32 @@
+/* 18-avatar-badges.css
+   Avatar and badge bits (profile/dashboard)
+   (Loaded in order from templates/layout.php) */
+
+/* Avatar & Badges */
+.blood-badge-avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.avatar-request {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-md);
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+}
+
+.input-disabled {
+  background: #f1f5f9 !important;
+  color: var(--ink-500) !important;
+  cursor: not-allowed;
+}

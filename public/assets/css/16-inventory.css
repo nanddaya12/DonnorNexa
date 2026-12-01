@@ -1,0 +1,65 @@
+/* 16-inventory.css
+   Blood inventory elements (templates/hospital/inventory.php)
+   (Loaded in order from templates/layout.php) */
+
+/* Inventory Elements */
+.inventory-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-line);
+  padding: 1.5rem;
+}
+
+.inventory-total-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 1rem;
+  font-weight: 700;
+}
+
+.total-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.total-count {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.vial-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.btn-plus,
+.btn-minus {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface);
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all var(--duration) var(--ease);
+}
+
+.btn-plus:hover,
+.btn-minus:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary-soft-border);
+}

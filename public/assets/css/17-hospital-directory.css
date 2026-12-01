@@ -1,0 +1,95 @@
+/* 17-hospital-directory.css
+   Hospital directory and verification banner (templates/admin/hospitals.php)
+   (Loaded in order from templates/layout.php) */
+
+/* Hospital Directory & Badges */
+.hospital-name-text {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink-900);
+}
+
+.licence-no {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-500);
+}
+
+.trust-meter-val {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink-800);
+}
+
+.header-action-pill {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-line);
+  background: var(--bg-surface);
+  text-decoration: none;
+  color: var(--ink-700);
+}
+
+.banner-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+}
+
+.verification-notice-banner {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  color: #92400e;
+}
+
+.verification-notice-banner p {
+  color: #78350f;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.verification-notice-banner strong {
+  color: #451a03;
+}
+
+[data-theme="dark"] .verification-notice-banner {
+  background: #231b0e;
+  border-color: #45341a;
+  color: #fde68a;
+}
+
+[data-theme="dark"] .verification-notice-banner p {
+  color: #fef3c7;
+}
+
+[data-theme="dark"] .verification-notice-banner strong {
+  color: #ffffff;
+}
+
+.pdf-dropzone {
+  border: 2px dashed var(--border-line);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease);
+}
+
+.pdf-dropzone:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}

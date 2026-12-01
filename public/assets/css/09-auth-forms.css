@@ -1,6 +1,6 @@
-/* ==========================================================================
-   DonorNexa - Authentication & Registration Forms Styles
-   ========================================================================== */
+/* 09-auth-forms.css
+   Forms and auth pages (templates/auth/login.php, register_donor.php, register_hospital.php)
+   (Loaded in order from templates/layout.php) */
 
 /* ==========================================================================
    Forms & Authentication Views
@@ -305,49 +305,3 @@ input.valid {
 .auth-alt-link {
   font-weight: 600;
 }
-
-
-
-nd: var(--emerald);
-  display: inline-block;
-  flex-shrink: 0;
-}
-
-.auth-card-wrap {
-  max-width: 500px;
-  margin: 1.5rem auto;
-}
-
-.auth-card-wrap.wide {
-  max-width: 820px;
-}
-
-.request-form-card {
-  padding: 2.25rem;
-}
-
-.auth-card {
-  background: var(--bg-surface);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border-line);
-  box-shadow: var(--shadow-md);
-  padding: 2.25rem;
-}
-
-.auth-submit-row {
-  margin-top: 1.5rem;
-}
-
-.auth-links {
-  margin-top: 1.25rem;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-.field-label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.4rem;
-}
-

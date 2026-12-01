@@ -1,0 +1,268 @@
+/* 06-emergencies.css
+   Emergency cards and live board (templates/public/emergencies.php, partials/emergency_card.php)
+   (Loaded in order from templates/layout.php) */
+
+/* ==========================================================================
+   Emergency Cards & Live Emergency Board
+   ========================================================================== */
+
+.section {
+  margin-top: 3rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.section-desc {
+  color: var(--ink-500);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.emergency-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-line);
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--duration) var(--ease);
+}
+
+.emergency-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--ink-300);
+}
+
+.emergency-card.urgency-critical::before {
+  background: var(--primary);
+}
+
+.emergency-card.urgency-urgent::before {
+  background: var(--amber);
+}
+
+.emergency-card.urgency-normal::before {
+  background: var(--sky);
+}
+
+.emergency-card:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.blood-badge-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.blood-badge {
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e11d48 0%, #b91c1c 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.25rem;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.28);
+  letter-spacing: -0.02em;
+}
+
+.blood-badge.small {
+  width: 2.8rem;
+  height: 2.8rem;
+  font-size: 0.98rem;
+}
+
+.blood-badge-inline {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.88rem;
+  border: 1px solid var(--primary-soft-border);
+}
+
+.critical-indicator {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 12px;
+  height: 12px;
+  background: var(--primary);
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.emergency-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.emergency-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.emergency-city {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1.15rem;
+  margin: 0;
+  color: var(--ink-900);
+}
+
+.icon-pin,
+.icon-clock {
+  width: 1rem;
+  height: 1rem;
+  color: var(--ink-400);
+  flex-shrink: 0;
+}
+
+.countdown-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--border-subtle);
+  border: 1px solid var(--border-line);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.countdown {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-800);
+}
+
+.countdown.soon {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.countdown-wrap:has(.countdown.soon) {
+  background: var(--primary-soft);
+  border-color: var(--primary-soft-border);
+}
+
+.countdown.done {
+  color: var(--ink-400);
+}
+
+/* Badges & Tags */
+.badge,
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  line-height: 1.3;
+}
+
+.badge-critical {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-soft-border);
+}
+
+.badge-urgent {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+}
+
+.badge-normal {
+  background: var(--sky-soft);
+  color: var(--sky);
+  border: 1px solid var(--sky-border);
+}
+
+.status-tag {
+  background: #f1f5f9;
+  color: var(--ink-700);
+}
+
+.status-open,
+.status-accepted,
+.status-verified,
+.status-donated,
+.status-fulfilled {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid var(--emerald-border);
+}
+
+.status-notified,
+.status-pending {
+  background: var(--sky-soft);
+  color: var(--sky);
+  border: 1px solid var(--sky-border);
+}
+
+.status-declined,
+.status-cancelled,
+.status-rejected,
+.status-expired {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-soft-border);
+}
+
+.status-no-response,
+.status-closed {
+  background: #f1f5f9;
+  color: var(--ink-500);
+}

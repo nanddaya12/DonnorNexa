@@ -15,11 +15,13 @@ final class Auth
     private const MAX_FAILS = 5;
     private const LOCK_SECONDS = 60;
 
+    //return user id from session or null if not logged in
     public static function id(): ?int
     {
         return isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
     }
 
+    //returns the current logged-in user or null if not logged in difference from id() is that this method will also check the "remember me" cookie and log the user in if valid
     public static function user(): ?User
     {
         if (self::$user !== null) {
@@ -37,6 +39,7 @@ final class Auth
         return self::$user = $user;
     }
 
+    //deals with login attempts, session, remember cookie and audit log like if the user is blocked or not active due to some reason, it will throw an exception and not log the user in (like saving brute-force) and also rehashes the password if needed 
     public static function attempt(string $email, string $password, bool $remember): User
     {
         // Simple brute-force throttle kept in the session
@@ -74,7 +77,7 @@ final class Auth
         (new AuditRepository())->log($user->id, 'login', 'users:' . $user->id, null, null);
         return $user;
     }
-
+//destroy the session and remove the remember cookie, also log the logout action in the audit log and delete any remember tokens for the user
     public static function logout(): void
     {
         $id = self::id();

@@ -1,0 +1,50 @@
+/* 24-polish.css
+   Hospital-style finishing touches (calm teal accent, soft surfaces, clear focus rings).
+   Loaded LAST so it can refine any page. Safe to delete if you don't want these touches. */
+
+body {
+  background-image: linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-canvas) 100%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.site-header {
+  box-shadow: 0 1px 0 var(--border-line), 0 4px 14px -10px rgba(15, 80, 110, 0.25);
+}
+
+.stat-card,
+.panel,
+.emergency-card {
+  border-radius: var(--radius-lg);
+}
+
+.stat-card {
+  border-top: 3px solid var(--teal-border);
+}
+
+.stat-card:hover {
+  border-top-color: var(--teal);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Smooth scale hover for every card-like and button-like element */
+.btn,
+.stat-card,
+.btn-theme-toggle {
+  will-change: transform;
+}
+
+.btn:focus-visible {
+  outline-color: var(--teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .stat-card:hover,
+  .btn-theme-toggle:hover {
+    transform: none;
+  }
+}

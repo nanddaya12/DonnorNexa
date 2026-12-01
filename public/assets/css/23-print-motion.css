@@ -1,0 +1,32 @@
+/* 23-print-motion.css
+   Reduced-motion and print rules
+   (Loaded in order from templates/layout.php) */
+
+/* ==========================================================================
+   Reduced Motion & Print
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+
+  .site-header,
+  .site-footer,
+  .btn,
+  .filter-bar,
+  .breadcrumb-nav {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

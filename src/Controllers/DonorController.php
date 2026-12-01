@@ -19,12 +19,12 @@ use DonorNexa\Services\UploadService;
 class DonorController extends BaseController
 {
     private function donor()
-    {
+    {//display current user donor profile, if not found throw NotFoundException
         return (new DonorRepository())->find($this->user()->id) ?? throw new NotFoundException('Donor profile not found.');
     }
 
     public function dashboard(): void
-    {
+    {//display the donor dashboard with eligibility, matches, notifications, and donation count
         $donor = $this->donor();
         $eligibility = new EligibilityService();
         $notes = new NotificationRepository();
@@ -40,7 +40,7 @@ class DonorController extends BaseController
     }
 
     public function respond(): void
-    {
+    {//donor responds to a match request, either accepting or declining it, and flashes a message based on the action taken
         $matchId = (int) $this->input('match_id');
         $service = new RequestService();
         try {
@@ -58,7 +58,7 @@ class DonorController extends BaseController
     }
 
     public function profile(): void
-    {
+    {//displays curr user donor profile with list of cities and any validation errors, if not found throw NotFoundException insteadof form
         $this->render('donor/profile', [
             'donor'  => $this->donor(),
             'cities' => (new CityRepository())->allCities(),
@@ -121,7 +121,7 @@ class DonorController extends BaseController
     }
 
     public function history(): void
-    {
+    {//donation history for the current user donor, with count and badges based on number of donations
         $donors = new DonorRepository();
         $id = $this->user()->id;
         $count = $donors->donationCount($id);
@@ -140,12 +140,12 @@ class DonorController extends BaseController
         foreach ([1 => '1st donation', 5 => '5th donation', 10 => '10th donation'] as $need => $label) {
             $out[] = ['label' => $label, 'earned' => $count >= $need, 'need' => $need];
         }
-        return $out;
+        return $out;//returns an array of badges with their labels and whether the user has earned them based on donation count
     }
 
     public function toggleAvailability(): void
     {
         (new DonorRepository())->setAvailability($this->user()->id, isset($_POST['available']));
         $this->go('donor/dashboard');
-    }
+    }//whether donor is available for donation or not, updates the database and redirects to dashboard
 }

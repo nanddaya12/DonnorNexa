@@ -1,0 +1,86 @@
+/* 08-layout-helpers.css
+   Panels, grids and layout helper classes shared by many pages
+   (Loaded in order from templates/layout.php) */
+
+/* ==========================================================================
+   Panels, Grids & Layout Helpers
+   ========================================================================== */
+
+.panel {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-line);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.panel-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.panel-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--primary);
+}
+
+.grid-2 {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.empty {
+  background: var(--bg-surface);
+  border: 2px dashed var(--border-line);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.5rem;
+  color: var(--ink-500);
+  text-align: center;
+}
+
+.empty-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state-icon {
+  font-size: 2.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.empty-state-box h3 {
+  margin: 0 0 0.4rem;
+  color: var(--ink-900);
+}
+
+.empty-state-box p {
+  max-width: 26rem;
+  margin: 0;
+  font-size: 0.95rem;
+}

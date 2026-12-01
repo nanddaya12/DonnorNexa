@@ -1,147 +1,6 @@
-/* ==========================================================================
-   DonorNexa - Administrator Governance, System Settings & Audit Styles
-   ========================================================================== */
-
-.settings-field-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-line);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem 1.5rem;
-  margin-bottom: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
-.setting-title {
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--ink-900);
-  margin-bottom: 0.25rem;
-}
-
-.setting-key-code {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--ink-500);
-  background: #f1f5f9;
-  padding: 0.15rem 0.45rem;
-  border-radius: var(--radius-xs);
-}
-
-.count-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.8rem;
-  font-weight: 700;
-  background: #f1f5f9;
-  color: var(--ink-700);
-}
-
-.count-hospitals {
-  background: var(--sky-soft);
-  color: var(--sky);
-}
-
-.count-donors {
-  background: var(--emerald-soft);
-  color: var(--emerald);
-}
-
-.province-tag {
-  font-size: 0.82rem;
-  color: var(--ink-500);
-  font-weight: 600;
-}
-
-.logout-icon {
-  width: 1.15rem;
-  height: 1.15rem;
-  flex-shrink: 0;
-}
-
-.inline-form {
-  display: inline;
-  margin: 0;
-}
-
-
-
-/* Page Headers & Views */
-.admin-header-card {
-  background: var(--bg-surface);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border-line);
-  box-shadow: var(--shadow-sm);
-  padding: 1.75rem 2rem;
-  margin-bottom: 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
-.page-header-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-bottom: 2rem;
-}
-
-.page-header-left {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.emergencies-page {
-  animation: fadeIn 0.3s ease-out;
-}
-
-.filter-label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--ink-500);
-}
-
-
-
-/* Avatar & Badges */
-.blood-badge-avatar {
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #ef4444, #dc2626);
-  color: #fff;
-  font-size: 1.4rem;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-}
-
-.avatar-request {
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: var(--radius-md);
-  background: var(--primary-soft);
-  color: var(--primary);
-  display: grid;
-  place-items: center;
-}
-
-.input-disabled {
-  background: #f1f5f9 !important;
-  color: var(--ink-500) !important;
-  cursor: not-allowed;
-}
+/* 19-admin.css
+   Admin console, charts, audit table (templates/admin/*)
+   (Loaded in order from templates/layout.php) */
 
 /* Admin Details */
 .wide-chart {
@@ -192,7 +51,47 @@
   color: var(--ink-600);
 }
 
+/* Home Sections */
+.section-emergencies,
+.section-how,
+.section-compatibility {
+  padding: 4.5rem 0;
+}
 
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-manage {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+.hospital-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.no-js-only {
+  display: none !important;
+}
+
+.sec-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
 
 /* ==========================================================================
    Admin Console & Charts
@@ -280,7 +179,7 @@
 }
 
 .admin-quick-card:hover {
-  transform: translateY(-2px);
+  transform: scale(1.02);
   border-color: var(--purple-border);
   box-shadow: var(--shadow-md);
 }
@@ -354,4 +253,3 @@
   width: 1rem;
   height: 1rem;
 }
-

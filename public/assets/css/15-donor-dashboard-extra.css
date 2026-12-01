@@ -1,0 +1,90 @@
+/* 15-donor-dashboard-extra.css
+   Donor dashboard details (templates/donor/dashboard.php)
+   (Loaded in order from templates/layout.php) */
+
+/* Donor Dashboard Details */
+.donor-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.donor-welcome-text {
+  color: var(--ink-600);
+  font-size: 1rem;
+}
+
+.panel-eligibility,
+.panel-alerts,
+.panel-search-donors {
+  margin-bottom: 1.5rem;
+}
+
+.match-timer-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.timer-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-400);
+}
+
+.empty-compact {
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.btn-decline-toggle {
+  font-size: 0.82rem;
+  color: var(--ink-500);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.small-link {
+  font-size: 0.82rem;
+  text-decoration: underline;
+  color: var(--ink-500);
+}
+
+.switch-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-800);
+}
+
+.pulse-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.icon-heart {
+  color: var(--primary);
+  font-size: 1.15rem;
+}
+
+.plain {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.compact {
+  padding: 0.5rem 0.75rem !important;
+}
